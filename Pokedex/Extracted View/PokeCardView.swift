@@ -11,7 +11,19 @@ struct PokeCardView: View {
     let poke: Pokemon
     var body: some View {
         HStack{
-            Image(poke.image).resizable().scaledToFit()
+            ZStack{
+                AsyncImage(url:
+                            URL(string: poke.image)
+                ){ image in
+                    image.resizable()
+                        .shadow(radius: 4)
+                }
+                placeholder: {
+                    ProgressView()
+                }
+                .frame(width: 125, height: 125)
+            }
+            //Image(poke.image).resizable().scaledToFit()
             Spacer()
             VStack(alignment: .trailing){
                 Text(poke.name).font(.largeTitle).bold()
@@ -23,7 +35,7 @@ struct PokeCardView: View {
                 }
                 
             }.foregroundStyle(.white)
-        }.padding()
+        }.padding(10)
             .background(LinearGradient(colors: gradColor(poketypes: poke.types), startPoint: .leading, endPoint: .trailing))
             .clipShape(RoundedRectangle(cornerRadius: 20))
     }

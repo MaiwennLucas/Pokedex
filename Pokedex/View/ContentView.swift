@@ -8,10 +8,11 @@
 import SwiftUI
 import Foundation
 import Observation
+import SwiftData
 
 struct ContentView: View {
     @State private var viewModel = ContentViewModel()
-    
+    @Query var dataPokemons: [Pokemon]
     var body: some View {
             NavigationStack {
                 ZStack{
@@ -46,7 +47,7 @@ struct ContentView: View {
                         }
                         ScrollView{
                             VStack {
-                                ForEach(viewModel.showedPokemons){poke in
+                                ForEach(dataPokemons/*viewModel.showedPokemons*/){poke in
                                     NavigationLink(destination: PokemonView(poke: poke)){
                                         PokeCardView(poke: poke)
                                     }
@@ -62,8 +63,8 @@ struct ContentView: View {
 }
 
 
-
-
-#Preview {
-    ContentView()
-}
+//
+//
+//#Preview {
+//    ContentView(dataPokemons: <#[Pokemon]#>)
+//}

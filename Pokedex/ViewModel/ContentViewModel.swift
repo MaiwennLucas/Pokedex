@@ -7,10 +7,13 @@
 
 import SwiftUI
 import Observation
+import SwiftData
 
-@Observable
+//@Observable
 class ContentViewModel {
+    @Environment(\.modelContext) var dbContext
     private var selectedTypes: Set<PokeType> = []
+    @Query var dataPokemons: [Pokemon]
     var showedPokemons: [Pokemon] = pokemons
     private var filteredPokemons: [Pokemon] = []
     
@@ -35,7 +38,10 @@ class ContentViewModel {
 //                }
 //            }
         }
-        showedPokemons = filteredPokemons
+        for i in showedPokemons{
+            dbContext.insert(i)
+        }
+        //showedPokemons = dataPokemons
         print(selectedTypes)
     }
     
